@@ -59,14 +59,12 @@ if uploaded_files:
             pred_conf_list.append(None)
             st.write(f"Prediction: **{pred_label}**")
 
-    # Pie chart of predictions
     st.subheader("Pie Chart: Predictions (Uploaded Images)")
     fig, ax = plt.subplots()
     ax.pie(pred_counts, labels=labels, autopct='%1.1f%%', startangle=90, colors=['#66b3ff','#ff9999'])
     ax.axis('equal')
     st.pyplot(fig)
 
-    # Prediction confidence bar plot
     if pred_conf_list and None not in pred_conf_list:
         st.subheader("Prediction Confidence (Uploaded Images)")
         fig, ax = plt.subplots()
@@ -81,16 +79,13 @@ st.header("SVM Classifier Test Evaluation (Full Test Set)")
 with open("metrics.pkl", "rb") as f:
     metrics = pickle.load(f)
 
-# Accuracy
 st.subheader("Test Accuracy")
 st.write(f"**Test Accuracy:** {metrics['accuracy']*100:.2f}%")
 
-# Class Distribution
 st.subheader("Class Distribution (Bar Chart)")
 counts = metrics['class_counts']
 st.bar_chart({labels[i]: counts[i] for i in range(len(labels))})
 
-# Confusion Matrix Heatmap
 st.subheader("Confusion Matrix (Heatmap)")
 cm = metrics['confusion_matrix']
 fig, ax = plt.subplots()
@@ -106,7 +101,6 @@ for i in range(len(labels)):
         ax.text(j, i, cm[i, j], ha="center", va="center", color="black")
 st.pyplot(fig)
 
-# Classification Report
 st.subheader("Classification Report")
 if 'y_test' in metrics and 'y_pred' in metrics:
     y_test = np.array(metrics['y_test'])
@@ -116,7 +110,6 @@ if 'y_test' in metrics and 'y_pred' in metrics:
 else:
     st.info("Classification report not available. Please save y_test and y_pred in metrics.pkl.")
 
-# ROC Curve
 st.subheader("ROC Curve")
 if 'y_test' in metrics and 'y_score' in metrics:
     y_test = np.array(metrics['y_test'])
