@@ -43,35 +43,29 @@ X_train, y_train = extract_cnn_features(train_folder)
 print("Extracting CNN features for test data...")
 X_test, y_test = extract_cnn_features(test_folder)
 
-# Standardize features
 scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
-# Train SVM (IMPORTANT: probability=True)
 print("Training SVM...")
 svm = SVC(kernel='linear', probability=True)
 svm.fit(X_train_scaled, y_train)
 
-# Predict and evaluate
 print("Predicting on test set...")
 y_pred = svm.predict(X_test_scaled)
 accuracy = accuracy_score(y_test, y_pred)
 print(f"Test Accuracy with CNN features: {accuracy * 100:.2f}%")
 
-# Save SVM and scaler
 with open('svm_model.pkl', 'wb') as f:
     pickle.dump(svm, f)
 with open('scaler.pkl', 'wb') as f:
     pickle.dump(scaler, f)
 
-# Get y_score for ROC curve and confidence
 if hasattr(svm, 'decision_function'):
     y_score = svm.decision_function(X_test_scaled)
 else:
     y_score = svm.predict_proba(X_test_scaled)[:, 1]
 
-# Save metrics for all Streamlit graphs
 cm = confusion_matrix(y_test, y_pred)
 class_counts = np.bincount(y_test)
 metrics = {
